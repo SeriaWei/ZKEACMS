@@ -34,7 +34,7 @@ namespace ZKEACMS
             services.ConfigDatabase(configuration);
             services.UseEasyFrameWork(configuration);
             services.ConfigPlugin(webHostEnvironment, mvcBuilder);
-            services.ConfigAuthentication();
+            services.ConfigAuthentication(webHostEnvironment);
             services.ConfigAuditTrial();
         }
 

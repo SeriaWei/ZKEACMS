@@ -1,4 +1,4 @@
-﻿/* http://www.zkea.net/ 
+/* http://www.zkea.net/ 
  * Copyright (c) ZKEASOFT. All rights reserved. 
  * http://www.zkea.net/licenses */
 
@@ -15,7 +15,6 @@ namespace ZKEACMS.Api
     {
         public const string Issuer = "ZKEACMS.Security.Tokens.Issuer";
         public const string Audience = "ZKEACMS.Security.Tokens.Audience";
-        public const string IssuerSigningKey = "ZKEACMS.Security.Tokens.PrivaKey";
         public const double ExpireDays = 1;
         /// <summary>
         /// Bearer

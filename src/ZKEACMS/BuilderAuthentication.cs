@@ -1,10 +1,11 @@
-﻿/* http://www.zkea.net/ 
+/* http://www.zkea.net/ 
  * Copyright (c) ZKEASOFT. All rights reserved. 
  * http://www.zkea.net/licenses */
 
 
 using Easy.Mvc.Authorize;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -19,8 +20,10 @@ namespace ZKEACMS
 {
     public static class BuilderAuthentication
     {
-        public static void ConfigAuthentication(this IServiceCollection services)
+        public static void ConfigAuthentication(this IServiceCollection services, IWebHostEnvironment webHostEnvironment)
         {
+            JwtSigningKeyProvider.Initialize(webHostEnvironment.ContentRootPath);
+
             services.Configure<AuthorizationOptions>(options =>
             {
                 PermissionKeys.Configure(options);
@@ -47,7 +50,7 @@ namespace ZKEACMS
                         ValidateAudience = true,
                         ValidAudience = JwtBearerDefaults.Audience,
                         ValidateIssuerSigningKey = true,
-                        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(JwtBearerDefaults.IssuerSigningKey))
+                        IssuerSigningKey = new SymmetricSecurityKey(JwtSigningKeyProvider.Key)
                     };
                 });
         }

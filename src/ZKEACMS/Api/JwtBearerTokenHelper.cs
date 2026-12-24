@@ -1,4 +1,4 @@
-﻿/* http://www.zkea.net/ 
+/* http://www.zkea.net/ 
  * Copyright (c) ZKEASOFT. All rights reserved. 
  * http://www.zkea.net/licenses */
 
@@ -15,7 +15,7 @@ namespace ZKEACMS.Api
     {
         public JwtToken BuildToken(string userId)
         {
-            var key = Encoding.ASCII.GetBytes(JwtBearerDefaults.IssuerSigningKey);
+            var key = JwtSigningKeyProvider.Key;
             DateTime expires = DateTime.UtcNow.AddDays(JwtBearerDefaults.ExpireDays);
             var tokenDescriptor = new SecurityTokenDescriptor
             {
