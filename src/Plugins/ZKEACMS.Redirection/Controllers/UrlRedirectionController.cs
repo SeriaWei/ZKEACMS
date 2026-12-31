@@ -46,6 +46,7 @@ namespace ZKEACMS.Redirection.Controllers
         {
             return base.Index();
         }
+        [HttpPost, DefaultAuthorize(Policy = PermissionKeys.ManageUrlRedirect)]
         public override IActionResult Delete(int id)
         {
             return base.Delete(id);
